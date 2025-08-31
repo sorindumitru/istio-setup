@@ -1,0 +1,10 @@
+global:
+  spire:
+    trustDomain: "example.org"
+    caSubject:
+      country: "UK"
+      organization: "SPIRE"
+      commonName: "Istio/SPIRE"
+
+spire-agent:
+  socketPath: /run/spire/agent-sockets/socket
