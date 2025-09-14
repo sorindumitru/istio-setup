@@ -16,7 +16,7 @@ kind: ClusterSPIFFEID
 metadata:
   name: istio-spiffe-id
 spec:
-  spiffeIDTemplate: "spiffe://{{ .TrustDomain }}/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}"
+  spiffeIDTemplate: "spiffe://{{ .TrustDomain }}/tier/test/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}"
   podSelector:
     matchLabels:
       spiffe.io/spire-managed-identity: "true"

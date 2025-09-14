@@ -8,3 +8,10 @@ global:
 
 spire-agent:
   socketPath: /run/spire/agent-sockets/socket
+spire-server:
+  controllerManager:
+    identities:
+      clusterSPIFFEIDs:
+        default:
+          spiffeIDTemplate: spiffe://{{ .TrustDomain }}/tier/prod/ns/{{ .PodMeta.Namespace }}/sa/{{ .PodSpec.ServiceAccountName }}
+  
