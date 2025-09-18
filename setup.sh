@@ -26,6 +26,15 @@ istioctl install --skip-confirmation -f ./istio.spire
 
 kubectl patch deployment istio-ingressgateway -n istio-system -p '{"spec":{"template":{"metadata":{"labels":{"spiffe.io/spire-managed-identity": "true"}}}}}'
 
+kubectl get crd gateways.gateway.networking.k8s.io &> /dev/null || \
+  kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.3.0/standard-install.yaml
+
+kubectl label namespace default istio-injection=enabled
+
+kubectl apply -f <(istioctl kube-inject -f bookinfo.yaml)
+
+exit 0
+
 kubectl apply -f <(istioctl kube-inject -f curl.spire)
 
 kubectl wait pod --for=condition=ready -l app=curl
